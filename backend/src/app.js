@@ -6,6 +6,9 @@ import morgan from "morgan";
 import cookieParser from "cookie-parser";
 
 import healthRoutes from "./routes/healthRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
+
+import { csrfProtection } from "./middleware/csrfMiddleware.js";
 
 import {
   notFound,
@@ -24,6 +27,9 @@ app.use(
     credentials: true,
   })
 );
+
+// CSRF protection
+app.use("/api", csrfProtection);
 
 // Request body parsers
 app.use(express.json({ limit: "1mb" }));
@@ -47,8 +53,9 @@ app.get("/", (req, res) => {
 
 // API routes
 app.use("/api/health", healthRoutes);
+app.use("/api/auth", authRoutes);
 
-// Error handling middleware
+// Error handling
 app.use(notFound);
 app.use(errorHandler);
 
