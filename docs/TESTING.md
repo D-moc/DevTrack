@@ -48,11 +48,39 @@ Authentication APIs were tested using an isolated MongoDB instance to avoid modi
 | TC-015 | Untrusted origin | HTTP 403 | Passed |
 | TC-016 | Unsupported content type | HTTP 415 | Passed |
 
+## Phase 3 – Project Management
+
+Project APIs were tested for CRUD operations, input validation, authentication and ownership authorization.
+
+| ID | Test Case | Expected Result | Status |
+|---|---|---|---|
+| TC-017 | Create project | HTTP 201 | Passed |
+| TC-018 | List projects | HTTP 200 | Passed |
+| TC-019 | Get project | HTTP 200 | Passed |
+| TC-020 | Update project | HTTP 200 | Passed |
+| TC-021 | Delete project | HTTP 200 | Passed |
+| TC-022 | Invalid project data | HTTP 400 | Passed |
+| TC-023 | Invalid project ID | HTTP 400 | Passed |
+| TC-024 | Empty project update | HTTP 400 | Passed |
+| TC-025 | Nonexistent project | HTTP 404 | Passed |
+| TC-026 | Unauthenticated access | HTTP 401 | Passed |
+| TC-027 | Project list isolation | Own projects only | Passed |
+| TC-028 | Unauthorized project access | HTTP 404 | Passed |
+| TC-029 | Unauthorized project update | HTTP 404 | Passed |
+| TC-030 | Unauthorized project deletion | HTTP 404 | Passed |
+| TC-031 | Ownership modification | Owner unchanged | Passed |
+
 ## Manual Testing
 
-The following workflows were manually verified using Postman and MongoDB Atlas:
+The following workflows were successfully verified using Postman and MongoDB Atlas:
+
+### Backend Foundation
 
 - Backend availability and database connectivity.
+- Health-check API and invalid route handling.
+
+### Authentication
+
 - User registration and duplicate registration.
 - Invalid input validation.
 - Login with valid and invalid credentials.
@@ -60,13 +88,22 @@ The following workflows were manually verified using Postman and MongoDB Atlas:
 - Logout and unauthorized access after logout.
 - Password hashing and user persistence in MongoDB.
 
+### Project Management
+
+- Project creation, retrieval, updating and deletion.
+- Invalid project data and MongoDB ID validation.
+- Protected project endpoints.
+- Ownership authorization using separate user accounts.
+- Prevention of unauthorized project access, modification and deletion.
+
 ## Test Summary
 
 | Module | Total Tests | Passed | Failed |
 |---|---:|---:|---:|
 | Backend Foundation | 4 | 4 | 0 |
 | Authentication | 12 | 12 | 0 |
-| Total | 16 | 16 | 0 |
+| Project Management | 15 | 15 | 0 |
+| **Total** | **31** | **31** | **0** |
 
 ## Run Automated Tests
 
@@ -74,6 +111,14 @@ The following workflows were manually verified using Postman and MongoDB Atlas:
 cd backend
 npm install
 npm test
+```
+
+Run individual test suites:
+
+```bash
+npm test -- tests/health.test.js
+npm test -- tests/auth.test.js
+npm test -- tests/project.test.js
 ```
 
 ## Security Measures
@@ -85,6 +130,9 @@ npm test
 - Restricted CORS and CSRF mitigation.
 - Protected API endpoints.
 - Password hashes excluded from API responses.
+- Project ownership authorization.
+- User-specific data isolation.
+- Prevention of unauthorized ownership modification.
 
 ## Known Limitations
 
@@ -92,4 +140,6 @@ npm test
 - Duplicate registration responses may reveal registered email addresses.
 - Logout clears cookies but does not revoke previously issued JWTs.
 - Rate limiting uses an in-memory store and is disabled during automated tests.
+- JWT expiration and rate limiting require dedicated tests.
+- Projects currently support individual ownership only.
 - Production deployment requires HTTPS and appropriate cookie configuration.

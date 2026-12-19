@@ -7,6 +7,7 @@ import cookieParser from "cookie-parser";
 
 import healthRoutes from "./routes/healthRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
+import projectRoutes from "./routes/projectRoutes.js";
 
 import { csrfProtection } from "./middleware/csrfMiddleware.js";
 
@@ -54,6 +55,7 @@ app.get("/", (req, res) => {
 // API routes
 app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/projects", projectRoutes);
 
 // Error handling
 app.use(notFound);
