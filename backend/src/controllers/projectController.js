@@ -1,6 +1,7 @@
-
+import mongoose from "mongoose";
 import Project from "../models/Project.js";
 import ApiError from "../utils/ApiError.js";
+import Issue from "../models/Issue.js";
 
 // POST /api/projects
 export const createProject = async (req, res, next) => {
@@ -103,22 +104,51 @@ export const updateProject = async (req, res, next) => {
 };
 
 // DELETE /api/projects/:id
-export const deleteProject = async (req, res, next) => {
-  try {
-    const project = await Project.findOneAndDelete({
-      _id: req.params.id,
-      owner: req.user._id,
-    });
 
-    if (!project) {
-      throw new ApiError(404, "Project not found");
-    }
+
+export const deleteProject = async (req, res, next) => {
+  let session;
+
+  try {
+    session = await mongoose.startSession();
+
+    let deletedIssues = 0;
+
+    await session.withTransaction(async () => {
+      const project = await Project.findOneAndDelete(
+        {
+          _id: req.params.id,
+          owner: req.user._id,
+        },
+        { session }
+      );
+
+      if (!project) {
+        throw new ApiError(404, "Project not found");
+      }
+
+      const result = await Issue.deleteMany(
+        { project: project._id },
+        { session }
+      );
+
+      deletedIssues = result.deletedCount;
+    });
 
     res.status(200).json({
       success: true,
-      message: "Project deleted successfully",
+      message:
+        "Project and associated issues deleted successfully",
+      data: {
+        deletedIssues,
+      },
     });
   } catch (error) {
     next(error);
+  } finally {
+    if (session) {
+      await session.endSession();
+    }
   }
 };
+

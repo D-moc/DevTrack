@@ -6,6 +6,7 @@
 - Vitest – Automated testing
 - Supertest – API integration testing
 - MongoDB Memory Server – Isolated database testing
+- MongoDB Memory Replica Set – Transaction testing
 - Postman – Manual API testing
 
 ## Phase 1 – Backend Foundation
@@ -17,21 +18,7 @@
 | TC-003 | Database unavailable (mocked) | HTTP 503 | Passed |
 | TC-004 | Invalid route | HTTP 404 | Passed |
 
-### Dependency Issue and Resolution
-
-Vitest failed to start due to a missing Rolldown native binding.
-
-The issue was resolved by removing `node_modules` and `package-lock.json`, verifying the npm cache and reinstalling dependencies using:
-
-```bash
-npm install --include=optional
-```
-
-Vitest started successfully after reinstalling dependencies.
-
 ## Phase 2 – Authentication and Authorization
-
-Authentication APIs were tested using an isolated MongoDB instance to avoid modifying the development database.
 
 | ID | Test Case | Expected Result | Status |
 |---|---|---|---|
@@ -49,8 +36,6 @@ Authentication APIs were tested using an isolated MongoDB instance to avoid modi
 | TC-016 | Unsupported content type | HTTP 415 | Passed |
 
 ## Phase 3 – Project Management
-
-Project APIs were tested for CRUD operations, input validation, authentication and ownership authorization.
 
 | ID | Test Case | Expected Result | Status |
 |---|---|---|---|
@@ -70,9 +55,58 @@ Project APIs were tested for CRUD operations, input validation, authentication a
 | TC-030 | Unauthorized project deletion | HTTP 404 | Passed |
 | TC-031 | Ownership modification | Owner unchanged | Passed |
 
+## Phase 4 – Issue Management and Dashboard
+
+### Issue Management
+
+| ID | Test Case | Expected Result | Status |
+|---|---|---|---|
+| TC-032 | Create issue | HTTP 201 | Passed |
+| TC-033 | List issues | HTTP 200 | Passed |
+| TC-034 | Get single issue | HTTP 200 | Passed |
+| TC-035 | Update issue | HTTP 200 | Passed |
+| TC-036 | Delete issue | HTTP 200 | Passed |
+| TC-037 | Invalid issue title | HTTP 400 | Passed |
+| TC-038 | Invalid enum values | HTTP 400 | Passed |
+| TC-039 | Invalid issue ID | HTTP 400 | Passed |
+| TC-040 | Nonexistent issue | HTTP 404 | Passed |
+| TC-041 | Empty issue update | HTTP 400 | Passed |
+| TC-042 | Search issues | Matching results | Passed |
+| TC-043 | Filter by status | Matching results | Passed |
+| TC-044 | Filter by priority | Matching results | Passed |
+| TC-045 | Filter by type | Matching results | Passed |
+| TC-046 | Filter by project | Matching results | Passed |
+| TC-047 | Issue pagination | Correct page size | Passed |
+| TC-048 | Issue sorting | Correct order | Passed |
+| TC-049 | Unauthenticated access | HTTP 401 | Passed |
+| TC-050 | Cross-user issue isolation | Own issues only | Passed |
+| TC-051 | Unauthorized issue access | HTTP 404 | Passed |
+| TC-052 | Unauthorized issue update | HTTP 404 | Passed |
+| TC-053 | Unauthorized issue deletion | HTTP 404 | Passed |
+| TC-054 | Unauthorized issue creation | HTTP 404 | Passed |
+| TC-055 | Unauthorized project filter | HTTP 404 | Passed |
+| TC-056 | Immutable field protection | Fields unchanged | Passed |
+| TC-057 | Project cascade deletion | Related issues removed | Passed |
+| TC-062 | Invalid query parameters | HTTP 400 | Passed |
+| TC-063 | Regex search characters | Literal search | Passed |
+| TC-064 | Transaction rollback | Project and issues preserved | Passed |
+| TC-065 | Issue creation in deleted project | HTTP 404 | Passed |
+| TC-066 | Concurrent creation and deletion | No orphaned issues | Passed |
+
+### Dashboard
+
+| ID | Test Case | Expected Result | Status |
+|---|---|---|---|
+| TC-058 | Dashboard statistics | Correct counts | Passed |
+| TC-059 | Empty dashboard | Zero counts | Passed |
+| TC-060 | Dashboard data isolation | Own data only | Passed |
+| TC-061 | Unauthenticated dashboard | HTTP 401 | Passed |
+| TC-067 | Project without issues | Correct zero issue counts | Passed |
+| TC-068 | Recent issues | Latest five issues | Passed |
+
 ## Manual Testing
 
-The following workflows were successfully verified using Postman and MongoDB Atlas:
+The following workflows were verified using Postman and MongoDB Atlas:
 
 ### Backend Foundation
 
@@ -81,20 +115,42 @@ The following workflows were successfully verified using Postman and MongoDB Atl
 
 ### Authentication
 
-- User registration and duplicate registration.
-- Invalid input validation.
-- Login with valid and invalid credentials.
-- Authenticated user retrieval.
-- Logout and unauthorized access after logout.
-- Password hashing and user persistence in MongoDB.
+- Registration, login and logout.
+- Duplicate registration and invalid credentials.
+- Input validation and protected endpoints.
+- Password hashing and database persistence.
 
 ### Project Management
 
 - Project creation, retrieval, updating and deletion.
-- Invalid project data and MongoDB ID validation.
-- Protected project endpoints.
-- Ownership authorization using separate user accounts.
-- Prevention of unauthorized project access, modification and deletion.
+- Invalid project data and ID validation.
+- Ownership authorization and cross-user data isolation.
+
+### Issue Management
+
+- Issue creation, retrieval, updating and deletion.
+- Issue status, priority and type management.
+- Search, filtering, sorting and pagination.
+- Cross-user access prevention.
+- Project deletion and associated issue cleanup.
+
+### Dashboard
+
+- Project and issue counts.
+- Status, priority and type distribution.
+- Completion rate calculation.
+- User-specific statistics.
+
+## Issues and Resolutions
+
+| Issue | Resolution |
+|---|---|
+| Missing Rolldown native binding | Reinstalled dependencies with optional packages |
+| Deprecated express-rate-limit default import | Replaced with named import |
+| Non-atomic project deletion | Implemented MongoDB transactions |
+| Concurrent issue creation during deletion | Coordinated writes to the project document |
+| Transaction testing on standalone MongoDB | Migrated relevant tests to MongoMemoryReplSet |
+| Undefined MongoMemoryReplSet | Corrected the test file import |
 
 ## Test Summary
 
@@ -103,7 +159,9 @@ The following workflows were successfully verified using Postman and MongoDB Atl
 | Backend Foundation | 4 | 4 | 0 |
 | Authentication | 12 | 12 | 0 |
 | Project Management | 15 | 15 | 0 |
-| **Total** | **31** | **31** | **0** |
+| Issue Management | 31 | 31 | 0 |
+| Dashboard | 6 | 6 | 0 |
+| **Total** | **68** | **68** | **0** |
 
 ## Run Automated Tests
 
@@ -119,9 +177,25 @@ Run individual test suites:
 npm test -- tests/health.test.js
 npm test -- tests/auth.test.js
 npm test -- tests/project.test.js
+npm test -- tests/issue.test.js
+npm test -- tests/dashboard.test.js
 ```
 
-## Security Measures
+Run test files sequentially if required:
+
+```bash
+npm test -- --no-file-parallelism
+```
+
+If the Rolldown native binding error occurs, remove
+`node_modules` and `package-lock.json`, then run:
+
+```bash
+npm cache verify
+npm install --include=optional
+```
+
+## Security and Data Integrity Measures
 
 - bcrypt password hashing.
 - JWT authentication with HttpOnly cookies.
@@ -132,7 +206,12 @@ npm test -- tests/project.test.js
 - Password hashes excluded from API responses.
 - Project ownership authorization.
 - User-specific data isolation.
-- Prevention of unauthorized ownership modification.
+- Update field whitelisting.
+- Immutable ownership and relationship fields.
+- Escaped regex search input.
+- Validated pagination parameters.
+- Transaction-based project deletion and issue cleanup.
+- Coordinated writes during issue creation and project deletion.
 
 ## Known Limitations
 
@@ -142,4 +221,7 @@ npm test -- tests/project.test.js
 - Rate limiting uses an in-memory store and is disabled during automated tests.
 - JWT expiration and rate limiting require dedicated tests.
 - Projects currently support individual ownership only.
+- Mutation requests require JSON content type, including DELETE requests.
+- MongoDB transactions require a replica set or sharded cluster.
+- Concurrency testing covers a limited scenario rather than exhaustive load testing.
 - Production deployment requires HTTPS and appropriate cookie configuration.

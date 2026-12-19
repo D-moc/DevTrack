@@ -1,16 +1,8 @@
-
-import {
-  describe,
-  it,
-  expect,
-  beforeAll,
-  afterAll,
-  beforeEach,
-} from "vitest";
+import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
 
 import request from "supertest";
 import mongoose from "mongoose";
-import { MongoMemoryServer } from "mongodb-memory-server";
+import { MongoMemoryReplSet } from "mongodb-memory-server";
 
 import app from "../src/app.js";
 import User from "../src/models/User.js";
@@ -31,7 +23,12 @@ beforeAll(async () => {
     "devtrack-test-secret-only-for-automated-testing";
   process.env.JWT_EXPIRES_IN = "1d";
 
-  mongoServer = await MongoMemoryServer.create();
+  mongoServer = await MongoMemoryReplSet.create({
+    replSet: {
+      count: 1,
+      storageEngine: "wiredTiger",
+    },
+  });
 
   await mongoose.connect(mongoServer.getUri());
 
@@ -46,21 +43,17 @@ beforeEach(async () => {
   agent = request.agent(app);
   secondAgent = request.agent(app);
 
-  const firstResponse = await agent
-    .post("/api/auth/register")
-    .send({
-      name: "First User",
-      email: "first@example.com",
-      password: "TestPassword123",
-    });
+  const firstResponse = await agent.post("/api/auth/register").send({
+    name: "First User",
+    email: "first@example.com",
+    password: "TestPassword123",
+  });
 
-  const secondResponse = await secondAgent
-    .post("/api/auth/register")
-    .send({
-      name: "Second User",
-      email: "second@example.com",
-      password: "TestPassword123",
-    });
+  const secondResponse = await secondAgent.post("/api/auth/register").send({
+    name: "Second User",
+    email: "second@example.com",
+    password: "TestPassword123",
+  });
 
   expect(firstResponse.status).toBe(201);
   expect(secondResponse.status).toBe(201);
@@ -75,9 +68,7 @@ afterAll(async () => {
 });
 
 const createTestProject = async () => {
-  const response = await agent
-    .post("/api/projects")
-    .send(projectData);
+  const response = await agent.post("/api/projects").send(projectData);
 
   expect(response.status).toBe(201);
 
@@ -108,9 +99,7 @@ describe("Project API", () => {
   it("should return a specific project", async () => {
     const project = await createTestProject();
 
-    const response = await agent.get(
-      `/api/projects/${project._id}`
-    );
+    const response = await agent.get(`/api/projects/${project._id}`);
 
     expect(response.status).toBe(200);
     expect(response.body.data.project._id).toBe(project._id);
@@ -119,16 +108,12 @@ describe("Project API", () => {
   it("should update a project", async () => {
     const project = await createTestProject();
 
-    const response = await agent
-      .patch(`/api/projects/${project._id}`)
-      .send({
-        name: "Updated Project",
-      });
+    const response = await agent.patch(`/api/projects/${project._id}`).send({
+      name: "Updated Project",
+    });
 
     expect(response.status).toBe(200);
-    expect(response.body.data.project.name).toBe(
-      "Updated Project"
-    );
+    expect(response.body.data.project.name).toBe("Updated Project");
   });
 
   it("should delete a project", async () => {
@@ -145,11 +130,9 @@ describe("Project API", () => {
   });
 
   it("should reject invalid project data", async () => {
-    const response = await agent
-      .post("/api/projects")
-      .send({
-        name: "A",
-      });
+    const response = await agent.post("/api/projects").send({
+      name: "A",
+    });
 
     expect(response.status).toBe(400);
   });
@@ -163,9 +146,7 @@ describe("Project API", () => {
   it("should reject empty project updates", async () => {
     const project = await createTestProject();
 
-    const response = await agent
-      .patch(`/api/projects/${project._id}`)
-      .send({});
+    const response = await agent.patch(`/api/projects/${project._id}`).send({});
 
     expect(response.status).toBe(400);
   });
@@ -196,9 +177,7 @@ describe("Project API", () => {
   it("should prevent access to another user's project", async () => {
     const project = await createTestProject();
 
-    const response = await secondAgent.get(
-      `/api/projects/${project._id}`
-    );
+    const response = await secondAgent.get(`/api/projects/${project._id}`);
 
     expect(response.status).toBe(404);
   });
@@ -238,12 +217,10 @@ describe("Project API", () => {
       email: "second@example.com",
     });
 
-    const response = await agent
-      .patch(`/api/projects/${project._id}`)
-      .send({
-        name: "Updated Project",
-        owner: secondUser._id.toString(),
-      });
+    const response = await agent.patch(`/api/projects/${project._id}`).send({
+      name: "Updated Project",
+      owner: secondUser._id.toString(),
+    });
 
     expect(response.status).toBe(200);
     expect(response.body.data.project.owner).toBe(project.owner);
