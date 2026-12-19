@@ -744,32 +744,73 @@ Dependency updates should be evaluated for compatibility before applying fixes.
 - Additional CSRF token protection may be considered as a defense-in-depth improvement.
 - Production deployment requires HTTPS and appropriate cookie and origin configuration.
 
+
 ## 12. Testing Evidence
 
-AI-assisted review evidence is available in the screenshots directory.
+Testing and development evidence is maintained in the `docs/screenshots/` directory.
 
-### Code0 Activity 1
+The evidence includes actual application screenshots and screenshots of Code0-assisted development and review activities.
+
+### 12.1 Application Evidence
+
+| Module | Evidence | Functionality Demonstrated |
+|---|---|---|
+| Login | [View Screenshot](screenshots/login.png) | User authentication |
+| Registration | [View Screenshot](screenshots/register.png) | Account creation and registration form |
+| Dashboard | [View Screenshot](screenshots/dashboard.png) | Statistics, charts and recent issues |
+| Projects | [View Screenshot](screenshots/projects.png) | Project management and workspace |
+| Issues | [View Screenshot](screenshots/issues.png) | Issue listing, filtering, sorting and pagination |
+| Create Issue | [View Screenshot](screenshots/create-issue.png) | Issue creation form |
+| Issue Details | [View Screenshot](screenshots/issue-details.png) | Detailed issue information |
+| Responsive Design | [View Screenshot](screenshots/responsive-view.png) | Responsive application layout |
+
+### 12.2 Code0 Development Evidence
+
+#### Activity 1 – Architecture and Database Design Review
 
 - [Architecture Review – Part 1](screenshots/code0-activity-01-part-1.png)
 - [Architecture Review – Part 2](screenshots/code0-activity-01-part-2.png)
 
-### Code0 Activity 2
+#### Activity 2 – Authentication and Security Review
 
 - [Authentication Review – Part 1](screenshots/code0-activity-02-part-1.png)
 - [Authentication Review – Part 2](screenshots/code0-activity-02-part-2.png)
 
-### Code0 Activity 3
+#### Activity 3 – Project and Issue API Review
 
 - [Backend API Review – Part 1](screenshots/code0-activity-03-part-1.png)
 - [Backend API Review – Part 2](screenshots/code0-activity-03-part-2.png)
 
-### Code0 Activity 4
+#### Activity 4 – Full-Stack Code Review and Quality Assurance
 
 - [Full-Stack Review – Part 1](screenshots/code0-activity-04-part-1.png)
 - [Full-Stack Review – Part 2](screenshots/code0-activity-04-part-2.png)
 - [Full-Stack Review – Part 3](screenshots/code0-activity-04-part-3.png)
+- [Full-Stack Review – Part 4](screenshots/code0-activity-04-part-4.png)
 
-Application screenshots are included in the main [README.md](../README.md).
+### 12.3 Evidence Summary
+
+| Evidence Category | Total |
+|---|---:|
+| Application Screenshots | 8 |
+| Code0 Activity 1 | 2 |
+| Code0 Activity 2 | 2 |
+| Code0 Activity 3 | 2 |
+| Code0 Activity 4 | 4 |
+| **Total Evidence Screenshots** | **18** |
+
+The application screenshots demonstrate the implemented user interface and application workflows.
+
+The Code0 screenshots document actual AI-assisted development activities, technical recommendations and review findings.
+
+Screenshots supplement the automated and manual testing records and are not a replacement for executed test results.
+
+### Related Documentation
+
+- [Project README](../README.md)
+- [AI-Assisted Development Experience](CODE0_USAGE.md)
+- [Screenshot Directory](screenshots/)
+
 
 ## 13. Conclusion
 

@@ -63,39 +63,59 @@ DevTrack addresses this problem by providing a lightweight, secure and organized
 - Toast notifications
 - Route-level lazy loading
 
-## Screenshots
+
+## Application Screenshots
+
+The following screenshots demonstrate the actual DevTrack application, including authentication, project management, issue tracking, dashboard analytics and responsive design.
 
 ### Login
+
+Secure user authentication with email and password.
 
 ![Login](docs/screenshots/login.png)
 
 ### Registration
 
+User registration with input validation and password confirmation.
+
 ![Registration](docs/screenshots/register.png)
 
 ### Dashboard
 
+Overview of projects, issues, completion rate, status distribution, priority distribution and recent issues.
+
 ![Dashboard](docs/screenshots/dashboard.png)
 
-### Projects
+### Project Management
+
+Centralized workspace for creating, viewing, updating and deleting software projects.
 
 ![Projects](docs/screenshots/projects.png)
 
-### Issues
+### Issue Management
+
+Issue tracking with search, filtering, sorting, status management and server-side pagination.
 
 ![Issues](docs/screenshots/issues.png)
 
 ### Create Issue
 
+Issue creation form with project selection, title, description, type, priority and status.
+
 ![Create Issue](docs/screenshots/create-issue.png)
 
 ### Issue Details
 
+Detailed issue information, including its associated project, description, priority, type and current status.
+
 ![Issue Details](docs/screenshots/issue-details.png)
 
-### Mobile View
+### Responsive Design
 
-![Mobile View](docs/screenshots/mobile-view.png)
+Responsive application interface designed to support desktop and mobile screen sizes.
+
+![Responsive View](docs/screenshots/responsive-view.png)
+
 
 ## Technology Stack
 

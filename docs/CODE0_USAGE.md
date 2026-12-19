@@ -395,6 +395,12 @@ No additional substantiated issues were reported in ownership isolation, request
 - [Activity 4 – Part 1](screenshots/code0-activity-04-part-1.png)
 - [Activity 4 – Part 2](screenshots/code0-activity-04-part-2.png)
 - [Activity 4 – Part 3](screenshots/code0-activity-04-part-3.png)
+### Evidence
+
+- [Activity 4 – Part 1](screenshots/code0-activity-04-part-1.png)
+- [Activity 4 – Part 2](screenshots/code0-activity-04-part-2.png)
+- [Activity 4 – Part 3](screenshots/code0-activity-04-part-3.png)
+- [Activity 4 – Part 4](screenshots/code0-activity-04-part-4.png)
 
 ---
 
