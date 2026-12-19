@@ -8,6 +8,9 @@
 - MongoDB Memory Server – Isolated database testing
 - MongoDB Memory Replica Set – Transaction testing
 - Postman – Manual API testing
+- Browser Developer Tools – Frontend testing and debugging
+- ESLint – Frontend code quality checks
+- Vite – Production build verification
 
 ## Phase 1 – Backend Foundation
 
@@ -104,9 +107,39 @@
 | TC-067 | Project without issues | Correct zero issue counts | Passed |
 | TC-068 | Recent issues | Latest five issues | Passed |
 
+## Phase 5 – Frontend Authentication and Layout
+
+### Manual Frontend Test Cases
+
+| ID | Test Case | Expected Result | Status |
+|---|---|---|---|
+| FT-001 | Unauthenticated application access | Redirect to login | Passed |
+| FT-002 | Valid user registration | Account created and dashboard displayed | Passed |
+| FT-003 | Duplicate registration | Error displayed | Passed |
+| FT-004 | Weak password | Validation error displayed | Passed |
+| FT-005 | Password confirmation mismatch | Validation error displayed | Passed |
+| FT-006 | Valid login | Dashboard displayed | Passed |
+| FT-007 | Invalid login | Authentication error displayed | Passed |
+| FT-008 | Page refresh | Session retained | Passed |
+| FT-009 | Authenticated access to login | Redirect to dashboard | Passed |
+| FT-010 | Application navigation | Correct pages displayed | Passed |
+| FT-011 | Logout | Redirect to login | Passed |
+| FT-012 | Protected route after logout | Access prevented | Passed |
+| FT-013 | Mobile sidebar | Opens and closes correctly | Passed |
+| FT-014 | Password visibility toggle | Visibility changes correctly | Passed |
+| FT-015 | Backend unavailable | Network error displayed | Passed |
+| FT-016 | Invalid frontend route | 404 page displayed | Passed |
+
+### Frontend Quality Checks
+
+| Check | Command | Status |
+|---|---|---|
+| ESLint | `npm run lint` | Passed |
+| Production build | `npm run build` | Passed |
+
 ## Manual Testing
 
-The following workflows were verified using Postman and MongoDB Atlas:
+The following workflows were verified using Postman, MongoDB Atlas, and browser-based frontend testing.
 
 ### Backend Foundation
 
@@ -141,6 +174,18 @@ The following workflows were verified using Postman and MongoDB Atlas:
 - Completion rate calculation.
 - User-specific statistics.
 
+### Frontend Authentication and Layout
+
+- User registration, login and logout.
+- Frontend-backend API integration.
+- Form validation and authentication error handling.
+- Session persistence after page refresh.
+- Protected and public route behavior.
+- Dashboard, Projects and Issues page navigation.
+- Responsive sidebar and application layout.
+- Password visibility controls.
+- Network error and invalid route handling.
+
 ## Issues and Resolutions
 
 | Issue | Resolution |
@@ -151,8 +196,13 @@ The following workflows were verified using Postman and MongoDB Atlas:
 | Concurrent issue creation during deletion | Coordinated writes to the project document |
 | Transaction testing on standalone MongoDB | Migrated relevant tests to MongoMemoryReplSet |
 | Undefined MongoMemoryReplSet | Corrected the test file import |
+| Incorrect frontend import paths | Corrected relative component imports in App.jsx |
+| Missing default component export | Added default export to Projects.jsx |
+| React Fast Refresh ESLint error | Applied targeted ESLint suppression to the context export |
 
 ## Test Summary
+
+### Automated Backend Tests
 
 | Module | Total Tests | Passed | Failed |
 |---|---:|---:|---:|
@@ -163,7 +213,29 @@ The following workflows were verified using Postman and MongoDB Atlas:
 | Dashboard | 6 | 6 | 0 |
 | **Total** | **68** | **68** | **0** |
 
+### Manual Frontend Tests
+
+| Module | Total Tests | Passed | Failed |
+|---|---:|---:|---:|
+| Frontend Authentication and Layout | 16 | 16 | 0 |
+| **Total** | **16** | **16** | **0** |
+
+### Overall Testing Summary
+
+| Category | Total Tests | Passed | Failed |
+|---|---:|---:|---:|
+| Automated backend tests | 68 | 68 | 0 |
+| Manual frontend tests | 16 | 16 | 0 |
+| **Total** | **84** | **84** | **0** |
+
+### Frontend Quality Verification
+
+- ESLint: Passed.
+- Production build: Passed.
+
 ## Run Automated Tests
+
+From the project root:
 
 ```bash
 cd backend
@@ -195,6 +267,28 @@ npm cache verify
 npm install --include=optional
 ```
 
+## Run Frontend Quality Checks
+
+From the project root:
+
+```bash
+cd frontend
+npm install
+npm run lint
+npm run build
+```
+
+Start the frontend development server:
+
+```bash
+npm run dev
+```
+
+The frontend runs at `http://localhost:5173`.
+
+Ensure the backend server is running at `http://localhost:5000`
+before performing manual frontend integration tests.
+
 ## Security and Data Integrity Measures
 
 - bcrypt password hashing.
@@ -212,6 +306,10 @@ npm install --include=optional
 - Validated pagination parameters.
 - Transaction-based project deletion and issue cleanup.
 - Coordinated writes during issue creation and project deletion.
+- Credential-enabled Axios API requests.
+- Frontend protected and public routes.
+- Authentication session initialization.
+- Client-side registration and login validation.
 
 ## Known Limitations
 
@@ -225,3 +323,23 @@ npm install --include=optional
 - MongoDB transactions require a replica set or sharded cluster.
 - Concurrency testing covers a limited scenario rather than exhaustive load testing.
 - Production deployment requires HTTPS and appropriate cookie configuration.
+- Automated frontend tests are not yet implemented.
+- Dashboard, Projects and Issues interfaces currently contain placeholders.
+- React context export uses a targeted Fast Refresh ESLint suppression.
+
+## Current Testing Status
+
+The backend foundation, authentication, project management,
+issue management and dashboard APIs have been tested.
+
+Frontend authentication, session management, route protection,
+application navigation and responsive layout have been manually
+verified.
+
+The frontend successfully passes ESLint and production build checks.
+
+Functional dashboard, project management and issue management
+interfaces will be implemented and tested in Phase 6.
+
+Final application screenshots will be captured after completing
+the functional frontend.
